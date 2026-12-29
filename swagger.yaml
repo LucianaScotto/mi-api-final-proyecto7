@@ -1,0 +1,174 @@
+openapi: 3.0.3
+info:
+  title: Mi API Final - Módulo 7
+  version: 1.0.0
+  description: API REST construida con Express, MongoDB Atlas, JWT y desplegada en Vercel y Heroku.
+
+servers:
+  - url: /
+    description: Servidor actual (local, Vercel o Heroku)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: admin@ejemplo.com
+        password:
+          type: string
+          format: password
+          example: Admin1234!
+
+    Usuario:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 6770a1b2c3d4e5f678901234
+        nombre:
+          type: string
+          example: Luciana Scotto
+        email:
+          type: string
+          format: email
+          example: luciana@ejemplo.com
+        rol:
+          type: string
+          example: usuario
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+paths:
+  /api/v1/hello:
+    get:
+      summary: Mensaje de bienvenida
+      tags:
+        - General
+      responses:
+        "200":
+          description: Respuesta JSON con Hola Mundo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mensaje:
+                    type: string
+                    example: Hola Mundo
+
+  /api/v1/saludo/{nombre}:
+    get:
+      summary: Saludo personalizado por parámetro de ruta
+      tags:
+        - General
+      parameters:
+        - name: nombre
+          in: path
+          required: true
+          schema:
+            type: string
+          example: Luciana
+      responses:
+        "200":
+          description: Saludo personalizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mensaje:
+                    type: string
+                    example: Hola, Luciana!
+
+  /api/v1/saludo:
+    get:
+      summary: Saludo personalizado por query param
+      tags:
+        - General
+      parameters:
+        - name: nombre
+          in: query
+          required: true
+          schema:
+            type: string
+          example: Luciana
+      responses:
+        "200":
+          description: Saludo personalizado
+        "400":
+          description: Falta el parámetro nombre
+
+  /api/v1/login:
+    post:
+      summary: Iniciar sesión y obtener token JWT
+      tags:
+        - Autenticación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        "200":
+          description: Autenticación exitosa con token JWT
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mensaje:
+                    type: string
+                    example: Autenticación exitosa
+                  token:
+                    type: string
+                  usuario:
+                    $ref: '#/components/schemas/Usuario'
+        "400":
+          description: Faltan email o password
+        "401":
+          description: Credenciales inválidas
+
+  /api/v1/usuarios:
+    get:
+      summary: Listar usuarios desde MongoDB Atlas (protegido con JWT)
+      tags:
+        - Usuarios
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Lista de usuarios
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                    example: 2
+                  solicitadoPor:
+                    type: string
+                    example: admin@ejemplo.com
+                  usuarios:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Usuario'
+        "401":
+          description: Token JWT ausente, inválido o expirado

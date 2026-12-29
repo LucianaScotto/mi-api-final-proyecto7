@@ -1,0 +1,18 @@
+# Dependencias (Vercel y Heroku las instalan desde package.json)
+node_modules/
+
+# Variables de entorno y secretos (NO subir nunca a GitHub)
+.env
+.env.local
+.env.*.local
+
+# Carpeta temporal si usas la CLI de Vercel
+.vercel/
+
+# Archivos de registro (logs)
+*.log
+npm-debug.log*
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
