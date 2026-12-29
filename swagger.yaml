@@ -55,7 +55,7 @@ components:
           format: date-time
 
 paths:
-  /api/v1/hello:
+  /api/v1/hola:
     get:
       summary: Mensaje de bienvenida
       tags:

@@ -6,7 +6,7 @@ const YAML = require('yamljs');
 
 // Importación de routers desde la carpeta routes/
 // (Renombrar api/ a routes/ evita que Vercel trate cada archivo como función serverless)
-const helloRouter = require('./routes/v1/hello');
+const holaRouter = require('./routes/v1/hola');
 const saludoRouter = require('./routes/v1/saludo');
 const loginRouter = require('./routes/v1/login');
 const usuariosRouter = require('./routes/v1/usuarios');
@@ -38,7 +38,7 @@ app.get('/', (req, res) => {
     mensaje: 'API REST de mi-api-final funcionando correctamente',
     documentacion: '/api-docs',
     endpoints: [
-      'GET /api/v1/hello',
+      'GET /api/v1/hola',
       'GET /api/v1/saludo/:nombre',
       'POST /api/v1/login',
       'GET /api/v1/usuarios (requiere Bearer JWT)',
@@ -47,7 +47,7 @@ app.get('/', (req, res) => {
 });
 
 // Montaje de rutas de la API v1 (las URLs públicas se mantienen sin cambios)
-app.use('/api/v1/hello', helloRouter);
+app.use('/api/v1/hola', holaRouter);
 app.use('/api/v1/saludo', saludoRouter);
 app.use('/api/v1/login', loginRouter);
 app.use('/api/v1/usuarios', usuariosRouter);
